@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ГромоБратья</title>
+<style>
+:root{color-scheme:dark;--bg:#10120f;--panel:#1a1e18;--ink:#f1f3e9;--mute:#9da794;--line:#343c30;--acc:#c8ff4d;--accink:#18200e;--ok:#63db9b;--okbg:#183225;--bad:#ff6877;--badbg:#3a2022;--sel:#2a351d}
+html,body{min-height:100%;margin:0}
+body{box-sizing:border-box;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 0%,#303a24 0,transparent 42%),radial-gradient(ellipse at 100% 100%,#242b20 0,transparent 38%),repeating-linear-gradient(0deg,transparent 0 47px,#ffffff08 48px),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff08 48px),var(--bg);color:var(--ink);font:20px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.side-art{position:fixed;z-index:0;top:50%;width:clamp(220px,21vw,310px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;user-select:none}
+.side-left{left:clamp(16px,calc((100vw - 1280px)/2),120px)}.side-right{right:clamp(16px,calc((100vw - 1280px)/2),120px)}
+.gym-sticker{position:relative;z-index:1;display:flex;align-items:center;gap:9px;margin-bottom:14px;padding:9px 15px;background:var(--acc);color:#19200f;border:3px solid #efffc4;border-radius:13px;box-shadow:0 7px 0 #668b27,0 12px 28px #0008;transform:rotate(-5deg);font-size:11px;font-weight:950;letter-spacing:.12em;white-space:nowrap}
+.side-right .gym-sticker{transform:rotate(5deg)}
+.dumbbell{display:inline-flex;align-items:center;height:25px}.dumbbell i{display:block;width:5px;height:19px;border-radius:2px;background:#18200e}.dumbbell i:first-child,.dumbbell i:last-child{height:14px;width:7px}.dumbbell b{display:block;width:17px;height:4px;border-radius:3px;background:#18200e}
+.barbell{display:inline-flex;align-items:center;height:25px}.barbell i{display:block;width:5px;height:22px;border-radius:2px;background:#18200e}.barbell i:first-child,.barbell i:last-child{height:17px;width:7px}.barbell b{display:block;width:22px;height:4px;border-radius:3px;background:#18200e}
+.person-oval{width:100%;height:clamp(260px,44vh,420px);margin:0;overflow:hidden;border-radius:50%;padding:5px;box-sizing:border-box;background:linear-gradient(145deg,#d7ff73,#718e37 42%,#394630);box-shadow:0 0 0 1px #e4ffa944,0 18px 55px #0009,0 0 48px #c8ff4d1a;transform:rotate(-2deg)}
+.side-right .person-oval{transform:rotate(2deg)}.person-oval img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%;border-radius:50%;filter:saturate(.92) contrast(1.04)}
+.oval-quote{display:none;max-width:100%;box-sizing:border-box;margin:0 0 9px;padding:9px 12px;background:#f5f0dc;color:#24251e;border:2px solid #343c30;border-radius:14px;box-shadow:4px 5px 0 #819d43;font-size:12px;line-height:1.2;font-weight:850;text-align:center}.oval-quote.visible{display:block}.side-caption{margin-top:12px;padding:5px 11px;border:1px solid #c8ff4d55;border-radius:99px;background:#171b14d9;color:#bdc8ae;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+#quiz{width:min(100%,680px);box-sizing:border-box;background:linear-gradient(145deg,#1e231b,#171a15 72%);border:1px solid #414a38;border-radius:24px;padding:28px;box-shadow:0 28px 90px #0009,0 0 0 6px #ffffff05;position:relative;overflow:hidden}
+#quiz::before{content:"";position:absolute;top:0;left:28px;right:28px;height:3px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.85}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 18px}.brand-mark{width:38px;height:38px;display:grid;place-items:center;color:var(--acc);font-size:21px;background:#c8ff4d16;border:1px solid #c8ff4d55;border-radius:11px}.brand-name{font-weight:950;letter-spacing:.12em;font-size:15px}.brand-name span{color:var(--acc)}.brand-caption{display:block;color:var(--mute);font-size:11px;letter-spacing:.16em;text-transform:uppercase}.brand-tag{margin-left:auto;padding:6px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:11px;font-weight:800;letter-spacing:.12em}
+.question-head{margin:0 0 16px}.question-kicker{display:inline-flex;align-items:center;gap:7px;color:var(--acc);font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}.question-kicker::before{content:"";width:16px;height:2px;background:var(--acc)}
+.gym-note{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}.gym-note span{display:flex;align-items:center;gap:6px}.gym-note b{color:var(--acc);font-size:14px}
+.boss{display:grid;grid-template-columns:minmax(72px,1fr) minmax(120px,1.2fr) minmax(72px,1fr);align-items:center;gap:12px;margin:0 -8px 20px;padding:12px;background:linear-gradient(115deg,#252b20,#171a15);color:#fff;border:1px solid #3d4930;border-radius:16px;overflow:hidden;position:relative}.boss::after{content:"BOSS FIGHT";position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;letter-spacing:.2em;color:#c8ff4d99;pointer-events:none}
+.boss-character{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0}.boss-photo{width:100%;height:142px;object-fit:cover;object-position:center top;border-radius:10px;background:#292c27;border:1px solid #ffffff22;box-shadow:0 6px 18px #0007}
+.boss-quote{display:none;padding:7px 8px;background:#f5f0dc;color:#24251e;border:1px solid #cad7a2;border-radius:10px;font-size:12px;line-height:1.2;font-weight:850;text-align:center;box-shadow:0 3px 8px #0005}.boss-quote.visible{display:block}.boss-info{text-align:center;min-width:0;padding-top:8px}.boss-name{font-weight:900;font-size:17px;letter-spacing:.04em}.boss-stage{color:#b0b8a7;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.hp-label{display:flex;justify-content:space-between;gap:8px;margin:8px 0 5px;font-size:13px;font-weight:700}
+.hp-bar{height:13px;background:#394034;border-radius:99px;overflow:hidden;border:1px solid #ffffff15}.hp-fill{height:100%;background:linear-gradient(90deg,#ff684d,#ffbd4a);border-radius:inherit;transition:width .35s ease,background .2s}.boss.hit .boss-photo{animation:boss-hit .28s ease}.boss.defeated .hp-fill{background:#737080}
+@keyframes boss-hit{35%{transform:translateX(5px);filter:brightness(1.7)}70%{transform:translateX(-4px)}}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:700;margin-bottom:8px}
+.bar{height:7px;background:#30362c;border-radius:99px;margin-bottom:21px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8bbb2e,var(--acc));border-radius:inherit;box-shadow:0 0 14px #c8ff4d66;transition:width .3s}
+h1{font-size:29px;line-height:1.25;margin:0 0 6px;letter-spacing:-.025em}
+.hint{color:var(--mute);font-size:15px;margin:0 0 18px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 18px;font:inherit;color:inherit;text-align:left;background:linear-gradient(110deg,#ffffff04,transparent);border:1px solid #454d3d;border-radius:13px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mark{flex:none;width:24px;height:24px;box-sizing:border-box;border:2px solid var(--mute);border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1}
+.multi .mark{border-radius:6px}
+.sel .mark::after,.ok .mark::after,.miss .mark::after{content:"✓"}
+.bad .mark::after{content:"✕"}
+.opt.sel{background:var(--sel);border-color:var(--acc);box-shadow:inset 3px 0 var(--acc)}
+.sel .mark{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.ok .mark{background:var(--ok);border-color:var(--ok);color:var(--okbg)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.bad .mark{background:var(--bad);border-color:var(--bad);color:var(--badbg)}
+.opt.miss{border-style:dashed;border-color:var(--ok)}
+.miss .mark{border-color:var(--ok);color:var(--ok)}
+.locked .opt{cursor:default}
+.fb{min-height:1.4em;margin:16px 0 0;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.go{display:block;width:100%;min-height:58px;margin-top:12px;font:inherit;font-weight:900;letter-spacing:.02em;background:linear-gradient(100deg,#b6ed37,var(--acc));color:var(--accink);border:0;border-radius:13px;cursor:pointer;box-shadow:0 7px 22px #c8ff4d20;transition:transform .15s,filter .15s}.go:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
+.go:disabled{opacity:.4;cursor:default}
+.defeat-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:#050605e8;backdrop-filter:blur(9px)}
+.defeat-card{width:min(100%,650px);box-sizing:border-box;padding:20px;background:linear-gradient(145deg,#20251d,#11140f);border:1px solid #71834f;border-radius:22px;text-align:center;box-shadow:0 24px 90px #000b}
+.defeat-card img{display:block;width:100%;max-height:55vh;object-fit:contain;border-radius:15px;background:#0c0e0b}
+.defeat-copy{margin:16px 4px 8px;font-size:19px;font-weight:850;line-height:1.35;color:var(--ink)}
+@media(max-width:460px){.defeat-card{padding:14px}.defeat-copy{font-size:16px}}
+.res{text-align:center}
+.res b{display:block;font-size:56px;margin:12px 0 20px}
+@media(max-width:1240px){.side-art{display:none}}
+@media(max-width:460px){.boss{gap:7px;padding:8px}.boss-photo{height:112px}.boss-name{font-size:15px}.boss-stage,.hp-label{font-size:12px}#quiz{padding:20px}.brand{margin-bottom:14px}.gym-note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="side-art side-left" aria-label="Фото бойца слева">
+  <div class="gym-sticker"><span class="dumbbell" aria-hidden="true"><i></i><b></b><i></i><i></i></span>GYM MODE</div>
+  <div id="oval-left-quote" class="oval-quote"></div>
+  <figure class="person-oval"><img src="IMG_8379.png" alt="Участник квиза в новогодней шапке"></figure>
+  <div class="side-caption">TEAM · 01</div>
+</aside>
+<aside class="side-art side-right" aria-label="Фото бойца справа">
+  <div class="gym-sticker"><span class="barbell" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i></span>POWER UP</div>
+  <div id="oval-right-quote" class="oval-quote"></div>
+  <figure class="person-oval"><img src="photo2_people.png" alt="Участник квиза в белой рубашке"></figure>
+  <div class="side-caption">TEAM · 02</div>
+</aside>
+<main id="quiz"></main>
+<script>
+/* ВОПРОСЫ. Формат: text — вопрос, options — варианты, correct — номера верных (с нуля).
+   Если верных несколько, игрок выбирает несколько и жмёт «Ответить». */
+let questions = [
+  { text: 'Кто тянул Шоина в горку на велике, ценой своей кофты, когда у него начались судороги?', options: ['Акбердиев', 'Абэ', 'Бургер'], correct: [0, 1, 2] },
+  { text: 'Кто мейн-боец Шойна в Brawl Stars?', options: ['Гейл', 'Спайк', 'Вольт'], correct: [1] },
+  { text: 'Какая у Шойна праймовая FIFA?', options: ['23', '24', '25'], correct: [0] },
+  { text: 'Во сколько лет Асан начал курить?', options: ['7 лет', '15 лет', '18 лет'], correct: [0] },
+  { text: 'Кто любимый тренер Асана?', options: ['Иван', 'Арсен', 'Олег'], correct: [2] },
+  { text: 'Какой самый удивительный сон видел Асан?', options: ['Он вышел из дома, и его убил снайпер с Риксоса', 'Он был в мире Minecraft', 'Асан купил себе iPhone 18 Pro'], correct: [0] },
+  { text: 'Что произошло на Ридексе на литре в 2024 году?', options: ['Мы выступили', 'Мы не выступили', 'Ограбление'], correct: [2] },
+  { text: 'Рыбки тонут в воде?', options: ['Нет', 'Да', 'Я Дарина'], correct: [2] },
+  { text: 'Какой самый долгий пердёж Асана?', options: ['0,5 секунды', '7 секунд', '14 секунд'], correct: [2] },
+  { text: 'Кого Асан больше всего не любит с работы?', options: ['Амир', 'Шоин', 'Адина'], correct: [2] },
+  { text: 'За кого болеет Асан?', options: ['Ювентус', 'Старая Синьора', 'Те, что из Турина', 'Он ненавидит всё вышеперечисленное'], correct: [3] },
+  { text: 'Какой самый легендарный сушняк?', options: ['Кока-кола', 'Фрут Лайф', 'Макси чай'], correct: [1] },
+  { text: 'Кто из вас больше не будет ходить в «Босс»?', options: ['Асан', 'Шоин', 'Оба', 'В смысле не ходить, чего афигели?'], correct: [3] },
+  { text: 'Какой самый лучший бич-пакет?', options: ['Биг Ланч', 'Роллтон', 'Бульдак'], correct: [0] },
+  { text: 'В каком районе выросли Асанбай и Шоинбай?', options: ['Хади так таш', 'Универсам', 'Теплоконтроль'], correct: [2] },
+  { text: 'Сколько сундуков в Fortnite осталось открыть до жетона?', options: ['Дахера', '10–20', 'Ой, бэлааа'], correct: [2] },
+  { text: 'Какой наш самый легендарный мир в Minecraft?', options: ['Без Бекси', 'Имбиширский район', 'Мой мир 2'], correct: [1] },
+  { text: 'Когда мы играли в прятки, кто кинул в нас протухший мусор с арбузом?', options: ['Бегасила', 'Асан', 'Шойн'], correct: [0] }
+];
+
+/* Хуки для подключения своей логики боя и вопросов. */
+const Quiz = {
+  onAnswer() {}, onFinish() {},
+  load(q) { questions = q; Quiz.start(); },
+  start() {
+    order = shuffle(questions.map(q => ({
+      text: q.text,
+      opts: shuffle(q.options.map((t, n) => ({ t, ok: q.correct.includes(n) })))
+    })));
+    i = 0; score = 0; roundLength = order.length; bossIndex = 0; bossHp = BOSS_HP; bossDefeatedPending = false; show();
+  }
+};
+window.Quiz = Quiz;
+
+const BOSS_HP = 8;
+const bosses = [
+  { name: 'Босс 1', left: 'photo1_left.png', right: 'photo1_right.png' },
+  { name: 'Босс 2', left: 'photo2_left.png', right: 'photo2_right.png' }
+];
+let order, i, score, picked, locked, roundLength = 0, bossIndex = 0, bossHp = BOSS_HP, bossDefeatedPending = false;
+const root = document.getElementById('quiz');
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+
+function show() {
+  const q = order[i], multi = q.opts.filter(o => o.ok).length > 1;
+  picked = new Set(); locked = false;
+  root.replaceChildren();
+
+  const bossPanel = renderBoss();
+  const brand = makeBrand();
+  const meta = el('div', 'meta');
+  meta.append(el('span', '', `Раунд ${Math.floor(i / roundLength) + 1} · вопрос ${(i % roundLength) + 1} из ${roundLength}`), el('span', '', `Верно: ${score}`));
+  const bar = el('div', 'bar'), fill = el('i');
+  fill.style.width = ((i % roundLength) / roundLength * 100) + '%'; bar.append(fill);
+
+  const opts = el('div', 'opts' + (multi ? ' multi' : ''));
+  const fb = el('p', 'fb'); fb.setAttribute('aria-live', 'polite');
+  const go = el('button', 'go', multi ? 'Ответить' : 'Дальше');
+  go.type = 'button'; go.disabled = true;
+
+  function submit() {
+    locked = true; opts.classList.add('locked');
+    const right = q.opts.every((o, n) => o.ok === picked.has(n));
+    q.opts.forEach((o, n) => {
+      const c = o.btn.classList; c.remove('sel');
+      if (picked.has(n)) c.add(o.ok ? 'ok' : 'bad'); else if (o.ok) c.add('miss');
+    });
+    if (right) { score++; damageBoss(); }
+    fb.textContent = right ? (bossDefeatedPending && bossIndex === bosses.length - 1 && bossHp === 0 ? 'Верно! Оба босса повержены!' : bossHp === 0 ? 'Верно! Босс повержен!' : 'Верно! Босс получил урон.') : 'Неверно';
+    fb.className = 'fb ' + (right ? 'ok' : 'bad');
+    go.textContent = i + 1 < order.length ? 'Дальше' : bossIndex < bosses.length ? 'Следующий раунд' : 'Результат';
+    go.disabled = false;
+    Quiz.onAnswer({ correct: right, index: i, total: order.length, score });
+    if (bossDefeatedPending && bossHp === 0 && bossIndex === bosses.length - 1) {
+      bossIndex = bosses.length;
+      bossDefeatedPending = false;
+      finish();
+      showBossDefeat();
+    }
+  }
+
+  q.opts.forEach((o, n) => {
+    const b = el('button', 'opt'); b.type = 'button';
+    b.append(el('span', 'mark'), el('span', '', o.t));
+    b.onclick = () => {
+      if (locked) return;
+      if (!multi) { picked = new Set([n]); b.classList.add('sel'); submit(); return; }
+      picked.has(n) ? picked.delete(n) : picked.add(n);
+      b.classList.toggle('sel'); go.disabled = !picked.size;
+    };
+    o.btn = b; opts.append(b);
+  });
+
+  go.onclick = () => {
+    if (!locked) { submit(); return; }
+    if (bossDefeatedPending) { bossIndex++; bossHp = BOSS_HP; bossDefeatedPending = false; }
+    if (i + 1 >= order.length && bossIndex < bosses.length) {
+      order.push(...shuffle(questions.map(q => ({ text: q.text, opts: shuffle(q.options.map((t, n) => ({ t, ok: q.correct.includes(n) }))) }))));
+    }
+    i++; i < order.length ? show() : finish();
+  };
+
+  const questionHead = el('div', 'question-head');
+  questionHead.append(el('div', 'question-kicker', 'ТРЕНИРОВКА МОЗГА · ПОДХОД ' + String(i + 1).padStart(2, '0')), el('h1', '', q.text),
+    el('p', 'hint', multi ? 'Выберите все правильные ответы' : 'Выберите один ответ'));
+  const note = el('div', 'gym-note');
+  note.innerHTML = '<span><b>✦</b> Фокус на точности</span><span><b>↗</b> Верный ответ = удар</span>';
+  root.append(brand, bossPanel, meta, bar, questionHead, opts, fb, go, note);
+}
+
+function showBossDefeat() {
+  const overlay = el('div', 'defeat-overlay');
+  overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-label', 'Босс повержен');
+  const card = el('section', 'defeat-card');
+  const photo = el('img'); photo.src = 'boss-victory.png'; photo.alt = 'Групповая фотография после победы над боссом';
+  const caption = el('p', 'defeat-copy', 'Это страшная фотка, чувак! И второй такой. Мне кажется, этому парню надо поставить десятку, иначе он нас найдёт. БЕЗ РАЗНИЦЫ!');
+  const next = el('button', 'go', 'Показать результат'); next.type = 'button'; next.onclick = () => overlay.remove();
+  card.append(photo, caption, next); overlay.append(card); document.body.append(overlay); next.focus();
+}
+
+function finish() {
+  root.replaceChildren();
+  const res = el('div', 'res'), again = el('button', 'go', 'Играть снова');
+  again.type = 'button'; again.onclick = Quiz.start;
+  const title = bossIndex >= bosses.length ? 'Оба босса повержены!' : 'Викторина завершена';
+  const status = bossIndex >= bosses.length ? 'Отличная работа!' : `${bosses[bossIndex].name}: осталось ${bossHp} HP`;
+  res.append(el('h1', '', title), el('b', '', `${score} / ${order.length}`), el('p', 'hint', status), again);
+  root.append(res);
+  Quiz.onFinish({ score, total: order.length });
+}
+
+const LOW_HP_QUOTE = 'Я хочу, чтобы на моей могиле было написано: жим — 272, присед — 317; становую он никогда не делал, руки — по 63 см.';
+
+const bossQuotes = [
+  { any: 'Разминка — обязательная часть тренировки.' },
+  { right: 'ВТОРОЙ ШАГ, ЧТОБЫ ПОСТРОИТЬ БОЛЬШИЕ НОГИ, — сгибания на бицепс?' },
+  { right: 'Мы заряжаем нашего оператора протеином!' },
+  { left: 'Сильные люди создают сильные времена, слабые — слабые, нормальные — нормальные. Но кое-что останется неизменным: на Ближнем Востоке будет война.' },
+  { left: 'Я идентифицирую себя как жим лёжа. Я даже не человек — я жим лёжа.' },
+  {},
+  {},
+  { right: 'На середине подъёма сгибай руку как молоток, а потом разворачивай — так техника оптимальна.', left: 'Сейчас надену перчатки и покажу тебе всю мощь правильной техники!' },
+  { left: 'Всё, что больше восьми подходов, — это кардио.' },
+  { left: 'Эй, я горжусь тобой!', right: 'Тише, идёт подход.' },
+  { right: 'Не пропускай день ног — сильные ноги нужны в каждом подходе!', left: 'Повернусь — и стану звездой этой тренировки!' }
+];
+
+function restoreOvalQuote() {
+  const id = Math.random() < .5 ? 'oval-left-quote' : 'oval-right-quote';
+  const bubble = document.getElementById(id);
+  bubble.textContent = 'Мит май грэндма';
+  bubble.classList.add('visible');
+}
+
+function makeBrand() {
+  const brand = el('header', 'brand');
+  brand.append(el('div', 'brand-mark', '✦'));
+  const title = el('div');
+  const name = el('div', 'brand-name'); name.append(document.createTextNode('Громо')); name.append(el('span', '', 'Братья'));
+  title.append(name, el('small', 'brand-caption', 'Тренируй разум. Побеждай.'));
+  brand.append(title, el('div', 'brand-tag', 'ARENA · 01'));
+  return brand;
+}
+
+function renderBoss() {
+  const data = bosses[Math.min(bossIndex, bosses.length - 1)];
+  const panel = el('section', 'boss' + (bossHp === 0 ? ' defeated' : ''));
+  panel.setAttribute('aria-label', `${data.name}, здоровье ${bossHp} из ${BOSS_HP}`);
+  const lines = bossQuotes[i % bossQuotes.length];
+  let leftLine = lines.left || '', rightLine = lines.right || '';
+  if (lines.any) (Math.random() < .5 ? (leftLine = lines.any) : (rightLine = lines.any));
+  if (bossHp === 2) { leftLine = LOW_HP_QUOTE; rightLine = ''; }
+  for (const [src, side, line] of [[data.left, 'слева', leftLine], [data.right, 'справа', rightLine]]) {
+    const character = el('div', 'boss-character');
+    const img = el('img', 'boss-photo'); img.src = src; img.alt = `${data.name}, изображение ${side}`; character.append(img);
+    const quote = el('div', 'boss-quote', line);
+    if (line) quote.classList.add('visible');
+    character.append(quote); panel.append(character);
+  }
+  const info = el('div', 'boss-info');
+  info.append(el('div', 'boss-name', data.name), el('div', 'boss-stage', `Этап ${bossIndex + 1} из ${bosses.length}`));
+  const label = el('div', 'hp-label'); label.append(el('span', '', 'Здоровье'), el('span', '', `${bossHp} / ${BOSS_HP} HP`));
+  const hpBar = el('div', 'hp-bar'); hpBar.setAttribute('role', 'progressbar'); hpBar.setAttribute('aria-valuemin', '0'); hpBar.setAttribute('aria-valuemax', String(BOSS_HP)); hpBar.setAttribute('aria-valuenow', String(bossHp));
+  const hpFill = el('div', 'hp-fill'); hpFill.style.width = `${bossHp / BOSS_HP * 100}%`; hpBar.append(hpFill);
+  info.append(label, hpBar); panel.insertBefore(info, panel.children[1]);
+  return panel;
+}
+
+function damageBoss() {
+  if (bossHp <= 0 || bossIndex >= bosses.length) return;
+  bossHp = Math.max(0, bossHp - 1);
+  const panel = root.querySelector('.boss');
+  if (!panel) return;
+  panel.classList.remove('hit'); void panel.offsetWidth; panel.classList.add('hit');
+  const hp = panel.querySelector('.hp-label span:last-child');
+  const fill = panel.querySelector('.hp-fill');
+  const bar = panel.querySelector('.hp-bar');
+  if (hp) hp.textContent = `${bossHp} / ${BOSS_HP} HP`;
+  if (fill) fill.style.width = `${bossHp / BOSS_HP * 100}%`;
+  if (bossHp === 2) {
+    const leftQuote = panel.querySelector('.boss-character:first-child .boss-quote');
+    const rightQuote = panel.querySelector('.boss-character:last-child .boss-quote');
+    if (leftQuote) { leftQuote.textContent = LOW_HP_QUOTE; leftQuote.classList.add('visible'); }
+    if (rightQuote) { rightQuote.textContent = ''; rightQuote.classList.remove('visible'); }
+  }
+  if (bar) bar.setAttribute('aria-valuenow', String(bossHp));
+  if (bossHp === 0) { panel.classList.add('defeated'); bossDefeatedPending = true; }
+}
+
+restoreOvalQuote();
+Quiz.start();
+</script>
+</body>
+</html>
+
