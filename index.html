@@ -197,7 +197,7 @@ function showBossDefeat() {
   const overlay = el('div', 'defeat-overlay');
   overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-label', 'Босс повержен');
   const card = el('section', 'defeat-card');
-  const photo = el('img'); photo.src = 'boss-victory.png'; photo.alt = 'Групповая фотография после победы над боссом';
+  const photo = el('img'); photo.src = 'boss-victory.jpg'; photo.alt = 'Групповая фотография после победы над боссом';
   const caption = el('p', 'defeat-copy', 'Это страшная фотка, чувак! И второй такой. Мне кажется, этому парню надо поставить десятку, иначе он нас найдёт. БЕЗ РАЗНИЦЫ!');
   const next = el('button', 'go', 'Показать результат'); next.type = 'button'; next.onclick = () => overlay.remove();
   card.append(photo, caption, next); overlay.append(card); document.body.append(overlay); next.focus();
